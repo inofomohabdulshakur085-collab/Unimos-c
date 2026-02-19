@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fluxmos — Pro MVP</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">Fluxmos <span class="badge">PRO</span></div>
+      <div class="controls">
+        <button id="btn-connect" class="btn">Connect</button>
+        <button id="btn-record" class="btn">Start Recording</button>
+        <button id="btn-export" class="btn">Export CSV</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h3>Live Metrics</h3>
+        <div class="metrics-row">
+          <div class="metric card">
+            <div class="label">FPS</div>
+            <div id="fpsVal" class="value">--</div>
+          </div>
+          <div class="metric card">
+            <div class="label">Frame ms</div>
+            <div id="frameVal" class="value">--</div>
+          </div>
+          <div class="metric card">
+            <div class="label">Memory</div>
+            <div id="memVal" class="value">--</div>
+          </div>
+          <div class="metric card">
+            <div class="label">CPU (est)</div>
+            <div id="cpuVal" class="value">--</div>
+          </div>
+        </div>
+
+        <div class="charts card">
+          <canvas id="fpsChart"></canvas>
+        </div>
+        <div class="charts card small">
+          <canvas id="frameChart"></canvas>
+        </div>
+      </section>
+
+      <aside class="panel side">
+        <h3>Logger</h3>
+        <div id="log" class="log"></div>
+        <h3>Settings</h3>
+        <div class="settings card">
+          <label>Mock Mode <input type="checkbox" id="mockMode" checked></label>
+          <label>Mock Profile
+            <select id="mockProfile">
+              <option>Balanced</option>
+              <option>Performance</option>
+              <option>Quality</option>
+            </select>
+          </label>
+          <label>Sample Rate (ms) <input id="sampleRate" type="number" value="250" min="50" max="2000"></label>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">Fluxmos Pro — MVP edition. Integrate with WebSocket at <code>ws://localhost:8080/telemetry</code></footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
